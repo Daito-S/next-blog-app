@@ -1,6 +1,7 @@
 "use client";
 import DOMPurify from "isomorphic-dompurify";
 import type { Post } from "@/app/_types/Post";
+import Link from "next/link";
 
 type Props = {
   post: Post;
@@ -17,12 +18,30 @@ const PostSummary: React.FC<Props> = (props) => {
     ALLOWED_TAGS,
     ALLOWED_ATTR: [], // 属性はすべて削除
   });
+  const formattedCreatedAt = new Intl.DateTimeFormat("ja-JP", {
+    dateStyle: "long",
+    timeZone: "Asia/Tokyo",
+  }).format(new Date(post.createdAt));
 
   return (
     <div className="space-y-2 border border-slate-400 p-3">
-      <div className="font-semibold">{post.title}</div>
-      {/* サニタイズ済みのHTMLのみをレンダリング */}
-      <div dangerouslySetInnerHTML={{ __html: sanitizedContent }} />
+      <div className="flex flex-wrap gap-x-3 text-sm text-slate-600">
+        <time dateTime={post.createdAt}>投稿日: {formattedCreatedAt}</time>
+        {post.categories.length > 0 && (
+          <div>
+            カテゴリ:{" "}
+            {post.categories.map((category) => category.name).join(", ")}
+          </div>
+        )}
+      </div>
+      <Link href={`/posts/${post.id}`}>
+        <div className="font-semibold">{post.title}</div>
+        {/* サニタイズ済みのHTMLのみをレンダリング */}
+        <div
+          className="line-clamp-3"
+          dangerouslySetInnerHTML={{ __html: sanitizedContent }}
+        />
+      </Link>
     </div>
   );
 };
