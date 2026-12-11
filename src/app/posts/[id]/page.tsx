@@ -3,7 +3,6 @@ import { useState, useEffect } from "react";
 import { useParams } from "next/navigation"; // ◀ 注目
 
 import type { Post } from "@/app/_types/Post";
-import dummyPosts from "@/app/_mocks/dummyPosts";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 import Image from "next/image";
@@ -14,24 +13,44 @@ import DOMPurify from "isomorphic-dompurify";
 const Page: React.FC = () => {
   const [post, setPost] = useState<Post | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [fetchError, setFetchError] = useState<string | null>(null);
 
-  // 動的ルートパラメータから 記事id を取得 （URL:/posts/[id]）
+  // 動的ルートパラメータから id を取得 （URL:/posts/[id]）
   const { id } = useParams() as { id: string };
 
-  // コンポーネントが読み込まれたときに「1回だけ」実行する処理
-  useEffect(() => {
-    // 本来はウェブAPIを叩いてデータを取得するが、まずはモックデータを使用
-    // (ネットからのデータ取得をシミュレートして１秒後にデータをセットする)
-    const timer = setTimeout(() => {
-      console.log("ウェブAPIからデータを取得しました (虚言)");
-      // dummyPosts から id に一致する投稿を取得してセット
-      setPost(dummyPosts.find((post) => post.id === id) || null);
-      setIsLoading(false);
-    }, 1000);
+  const apiBaseEp = process.env.NEXT_PUBLIC_MICROCMS_BASE_EP!;
+  const apiKey = process.env.NEXT_PUBLIC_MICROCMS_API_KEY!;
 
-    // データ取得の途中でページ遷移したときにタイマーを解除する処理
-    return () => clearTimeout(timer);
-  }, [id]);
+  useEffect(() => {
+    const fetchPost = async () => {
+      try {
+        const requestUrl = `${apiBaseEp}/posts/${id}`;
+        const response = await fetch(requestUrl, {
+          method: "GET",
+          cache: "no-store",
+          headers: {
+            "X-MICROCMS-API-KEY": apiKey,
+          },
+        });
+        if (!response.ok) {
+          throw new Error("データの取得に失敗しました");
+        }
+        const data = await response.json();
+        setPost(data as Post);
+      } catch (e) {
+        setFetchError(
+          e instanceof Error ? e.message : "予期せぬエラーが発生しました",
+        );
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchPost();
+  }, [apiBaseEp, apiKey, id]);
+
+  if (fetchError) {
+    return <div>{fetchError}</div>;
+  }
 
   // 投稿データの取得中は「Loading...」を表示
   if (isLoading) {
