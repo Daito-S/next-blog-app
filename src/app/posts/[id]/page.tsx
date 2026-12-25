@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation"; // ◀ 注目
 
-import type { Post } from "@/app/_types/Post";
+import type { ApiPost } from "@/app/_types/Post";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 import Image from "next/image";
@@ -11,32 +11,28 @@ import DOMPurify from "isomorphic-dompurify";
 
 // 投稿記事の詳細表示 /posts/[id]
 const Page: React.FC = () => {
-  const [post, setPost] = useState<Post | null>(null);
+  const [post, setPost] = useState<ApiPost | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [fetchError, setFetchError] = useState<string | null>(null);
 
   // 動的ルートパラメータから id を取得 （URL:/posts/[id]）
   const { id } = useParams() as { id: string };
 
-  const apiBaseEp = process.env.NEXT_PUBLIC_MICROCMS_BASE_EP!;
-  const apiKey = process.env.NEXT_PUBLIC_MICROCMS_API_KEY!;
-
   useEffect(() => {
     const fetchPost = async () => {
+      setIsLoading(true);
+      setFetchError(null);
+      setPost(null);
+
       try {
-        const requestUrl = `${apiBaseEp}/posts/${id}`;
-        const response = await fetch(requestUrl, {
-          method: "GET",
+        const response = await fetch(`/api/posts/${id}`, {
           cache: "no-store",
-          headers: {
-            "X-MICROCMS-API-KEY": apiKey,
-          },
         });
         if (!response.ok) {
           throw new Error("データの取得に失敗しました");
         }
-        const data = await response.json();
-        setPost(data as Post);
+        const data: ApiPost = await response.json();
+        setPost(data);
       } catch (e) {
         setFetchError(
           e instanceof Error ? e.message : "予期せぬエラーが発生しました",
@@ -46,7 +42,7 @@ const Page: React.FC = () => {
       }
     };
     fetchPost();
-  }, [apiBaseEp, apiKey, id]);
+  }, [id]);
 
   if (fetchError) {
     return <div>{fetchError}</div>;
@@ -76,14 +72,20 @@ const Page: React.FC = () => {
     <main>
       <div className="space-y-2">
         <div className="mb-2 text-2xl font-bold">{post.title}</div>
-        <div>
+        {post.categories.length > 0 && (
+          <div className="text-sm text-slate-600">
+            カテゴリ:{" "}
+            {post.categories.map(({ category }) => category.name).join(", ")}
+          </div>
+        )}
+        <div className="relative aspect-video w-full overflow-hidden rounded-xl">
           <Image
-            src={post.coverImage.url}
-            alt="Example Image"
-            width={post.coverImage.width}
-            height={post.coverImage.height}
+            src={post.coverImageURL}
+            alt={post.title}
+            fill
+            sizes="(max-width: 768px) 100vw, 672px"
             preload
-            className="rounded-xl"
+            className="object-cover"
           />
         </div>
         <div dangerouslySetInnerHTML={{ __html: safeHTML }} />

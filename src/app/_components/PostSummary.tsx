@@ -1,10 +1,10 @@
 "use client";
 import DOMPurify from "isomorphic-dompurify";
-import type { Post } from "@/app/_types/Post";
+import type { ApiPost } from "@/app/_types/Post";
 import Link from "next/link";
 
 type Props = {
-  post: Post;
+  post: ApiPost;
 };
 
 // 許可するタグ（改行・太字・斜体・下線）
@@ -30,7 +30,7 @@ const PostSummary: React.FC<Props> = (props) => {
         {post.categories.length > 0 && (
           <div>
             カテゴリ:{" "}
-            {post.categories.map((category) => category.name).join(", ")}
+            {post.categories.map(({ category }) => category.name).join(", ")}
           </div>
         )}
       </div>
