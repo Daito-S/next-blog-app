@@ -182,7 +182,7 @@ const Page: React.FC = () => {
             type="text"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
-            className="w-full rounded-md border-2 px-2 py-1"
+            className="w-full border-2 px-2 py-1"
             required
           />
         </div>
@@ -195,7 +195,7 @@ const Page: React.FC = () => {
             id="content"
             value={content}
             onChange={(event) => setContent(event.target.value)}
-            className="h-48 w-full rounded-md border-2 px-2 py-1"
+            className="h-48 w-full border-2 px-2 py-1"
             required
           />
         </div>
@@ -209,7 +209,7 @@ const Page: React.FC = () => {
             type="url"
             value={coverImageURL}
             onChange={(event) => setCoverImageURL(event.target.value)}
-            className="w-full rounded-md border-2 px-2 py-1"
+            className="w-full border-2 px-2 py-1"
             required
           />
         </div>

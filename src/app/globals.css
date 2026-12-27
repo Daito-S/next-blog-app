@@ -1,1 +1,55 @@
 @import "tailwindcss";
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body.admin-theme-active {
+  background: #071e50;
+  color: #f9fafb;
+}
+
+.admin-theme {
+  min-height: 100%;
+  background: #071e50;
+  color: #f9fafb;
+}
+
+.admin-header {
+  background: #102D66;
+  color: #f9fafb;
+}
+
+.overview-list {
+  background: #102D66;
+  color: #f9fafb;
+  font-size: 1.1rem;
+  border: 1px solid #36517F;
+  padding: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+body.admin-theme-active input,
+body.admin-theme-active textarea,
+body.admin-theme-active select {
+  background-color: #142F63;
+  color: #f8fafc;
+  border: 1px solid #475569;
+}
+
+body.admin-theme-active input::placeholder,
+body.admin-theme-active textarea::placeholder {
+  color: #94a3b8;
+}
+
+body.admin-theme-active input:focus,
+body.admin-theme-active textarea:focus,
+body.admin-theme-active select:focus {
+  outline: 2px solid #818cf8;
+  outline-offset: 1px;
+}

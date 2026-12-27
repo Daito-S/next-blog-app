@@ -8,25 +8,29 @@ const Page: React.FC = () => {
     <main>
       <div className="mb-2 text-2xl font-bold">管理者用機能の一覧</div>
       <ul>
-        <li>
+        <li className="overview-list">
+          <div>投稿記事の一覧</div>
           <FontAwesomeIcon icon={faArrowRight} className="mr-2" />
           <Link className="text-blue-500 underline" href="/admin/posts">
             /admin/posts
           </Link>
         </li>
-        <li>
+        <li className="overview-list">
+          <div>投稿記事の新規作成</div>
           <FontAwesomeIcon icon={faArrowRight} className="mr-2" />
           <Link className="text-blue-500 underline" href="/admin/posts/new">
             /admin/posts/new
           </Link>
         </li>
-        <li>
+        <li className="overview-list">
+          <div>カテゴリの一覧</div>
           <FontAwesomeIcon icon={faArrowRight} className="mr-2" />
           <Link className="text-blue-500 underline" href="/admin/categories">
             /admin/categories
           </Link>
         </li>
-        <li>
+        <li className="overview-list">
+          <div>カテゴリの新規作成</div>
           <FontAwesomeIcon icon={faArrowRight} className="mr-2" />
           <Link
             className="text-blue-500 underline"
