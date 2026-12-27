@@ -255,19 +255,19 @@ const Page: React.FC = () => {
 
         <div className="flex justify-end gap-2">
           <button
+            type="submit"
+            disabled={isSubmitting}
+            className="rounded-md bg-indigo-500 px-5 py-1 font-bold text-white hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            変更を保存
+          </button>
+          <button
             type="button"
             onClick={handleDelete}
             disabled={isSubmitting}
             className="rounded-md bg-red-500 px-5 py-1 font-bold text-white hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             削除
-          </button>
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="rounded-md bg-indigo-500 px-5 py-1 font-bold text-white hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            変更を保存
           </button>
         </div>
       </form>
