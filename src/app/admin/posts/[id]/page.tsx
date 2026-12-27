@@ -1,11 +1,12 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 import { cn } from "cn";
 import type { ApiPost } from "@/app/_types/Post";
 import type { Category } from "@/app/_types/Category";
+import ContentTagButtons from "@/app/_components/ContentTagButtons";
 
 type SelectableCategory = Category & {
   isSelect: boolean;
@@ -25,6 +26,7 @@ const Page: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const contentTextareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -192,11 +194,17 @@ const Page: React.FC = () => {
             本文
           </label>
           <textarea
+            ref={contentTextareaRef}
             id="content"
             value={content}
             onChange={(event) => setContent(event.target.value)}
             className="h-48 w-full border-2 px-2 py-1"
             required
+          />
+          <ContentTagButtons
+            textareaRef={contentTextareaRef}
+            value={content}
+            onChange={setContent}
           />
         </div>
 
