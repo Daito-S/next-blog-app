@@ -192,7 +192,7 @@ const Page: React.FC = () => {
               type="text"
               id="name"
               name="name"
-              className="w-full rounded-md border-2 px-2 py-1"
+              className="w-full border-2 px-2 py-1"
               placeholder="新しいカテゴリの名前を記入してください"
               value={newCategoryName}
               onChange={updateNewCategoryName}
