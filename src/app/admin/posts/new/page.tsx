@@ -1,9 +1,10 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 import { cn } from "cn";
+import ContentTagButtons from "@/app/_components/ContentTagButtons";
 
 // カテゴリをフェッチしたときのレスポンスのデータ型
 type CategoryApiResponse = {
@@ -29,6 +30,7 @@ const Page: React.FC = () => {
   const [newTitle, setNewTitle] = useState("");
   const [newContent, setNewContent] = useState("");
   const [newCoverImageURL, setNewCoverImageURL] = useState("");
+  const contentTextareaRef = useRef<HTMLTextAreaElement>(null);
 
   const router = useRouter();
 
@@ -94,27 +96,27 @@ const Page: React.FC = () => {
   };
 
   const updateNewTitle = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // ここにタイトルのバリデーション処理を追加する
+    // タイトルのバリデーション処理
     setNewTitle(e.target.value);
   };
 
   const updateNewContent = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    // ここに本文のバリデーション処理を追加する
+    // 本文のバリデーション処理
     setNewContent(e.target.value);
   };
 
   const updateNewCoverImageURL = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // ここにカバーイメージURLのバリデーション処理を追加する
+    // カバーイメージURLのバリデーション処理
     setNewCoverImageURL(e.target.value);
   };
 
   // フォームの送信処理
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault(); // この処理をしないとページがリロードされるので注意
+    e.preventDefault(); // ページがリロードされるのを防ぐ
 
     setIsSubmitting(true);
 
-    // ▼▼ 追加 ウェブAPI (/api/admin/posts) にPOSTリクエストを送信する処理
+    // ウェブAPI (/api/admin/posts) にPOSTリクエストを送信する処理
     try {
       const requestBody = {
         title: newTitle,
@@ -194,7 +196,7 @@ const Page: React.FC = () => {
             type="text"
             id="title"
             name="title"
-            className="w-full rounded-md border-2 px-2 py-1"
+            className="w-full border-2 px-2 py-1"
             value={newTitle}
             onChange={updateNewTitle}
             placeholder="タイトルを記入してください"
@@ -207,13 +209,20 @@ const Page: React.FC = () => {
             本文
           </label>
           <textarea
+            ref={contentTextareaRef}
             id="content"
             name="content"
-            className="h-48 w-full rounded-md border-2 px-2 py-1"
+            className="h-48 w-full border-2 px-2 py-1"
             value={newContent}
             onChange={updateNewContent}
             placeholder="本文を記入してください"
             required
+          />
+          {/* タグ挿入ボタン */}
+          <ContentTagButtons
+            textareaRef={contentTextareaRef}
+            value={newContent}
+            onChange={setNewContent}
           />
         </div>
 
@@ -225,7 +234,7 @@ const Page: React.FC = () => {
             type="url"
             id="coverImageURL"
             name="coverImageURL"
-            className="w-full rounded-md border-2 px-2 py-1"
+            className="w-full border-2 px-2 py-1"
             value={newCoverImageURL}
             onChange={updateNewCoverImageURL}
             placeholder="カバーイメージのURLを記入してください"

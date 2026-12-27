@@ -71,7 +71,7 @@ const Page: React.FC = () => {
             type="text"
             id="email"
             name="email"
-            className="w-full rounded-md border-2 px-2 py-1"
+            className="w-full border-2 px-2 py-1"
             placeholder="hoge@example.com"
             value={email}
             onChange={(e) => updateEmailField(e.target.value)}
@@ -89,7 +89,7 @@ const Page: React.FC = () => {
             type="password"
             id="password"
             name="password"
-            className="w-full rounded-md border-2 px-2 py-1"
+            className="w-full border-2 px-2 py-1"
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}

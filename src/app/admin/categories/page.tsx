@@ -104,26 +104,31 @@ const Page: React.FC = () => {
         </div>
       )}
       {categories && categories.length > 0 && (
-        <ul className="divide-y divide-slate-300">
+        <ul className="overview-list divide-y divide-slate-300">
           {categories.map((category) => (
             <li
               key={category.id}
               className="flex items-center justify-between gap-4 py-3"
             >
-              <Link
-                href={`/admin/categories/${category.id}`}
-                className="font-medium text-indigo-700 hover:underline"
-              >
+              <span className="min-w-0 flex-1 font-medium">
                 {category.name}
-              </Link>
-              <button
-                type="button"
-                onClick={() => handleDelete(category)}
-                disabled={deletingCategoryId !== null}
-                className="rounded-md bg-red-500 px-3 py-1 text-sm font-bold text-white hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {deletingCategoryId === category.id ? "削除中..." : "削除"}
-              </button>
+              </span>
+              <div className="flex shrink-0 items-center gap-2">
+                <Link
+                  href={`/admin/categories/${category.id}`}
+                  className="rounded-md bg-indigo-500 px-3 py-1 text-sm font-bold text-white hover:bg-indigo-600"
+                >
+                  編集
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(category)}
+                  disabled={deletingCategoryId !== null}
+                  className="rounded-md bg-red-500 px-3 py-1 text-sm font-bold text-white hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {deletingCategoryId === category.id ? "削除中..." : "削除"}
+                </button>
+              </div>
             </li>
           ))}
         </ul>

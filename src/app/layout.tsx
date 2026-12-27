@@ -20,9 +20,11 @@ const RootLayout: React.FC<Props> = (props) => {
   const { children } = props;
   return (
     <html lang="ja">
-      <body>
+      <body className="flex min-h-screen flex-col">
         <Header />
-        <div className="mx-4 mt-2 max-w-2xl md:mx-auto">{children}</div>
+        <main className="mx-4 mt-2 max-w-2xl flex-1 md:mx-auto md:w-full">
+          {children}
+        </main>
       </body>
     </html>
   );

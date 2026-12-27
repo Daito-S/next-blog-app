@@ -103,26 +103,29 @@ const Page: React.FC = () => {
           （投稿記事は1件も作成されていません）
         </div>
       ) : (
-        <ul className="divide-y divide-slate-300">
+        <ul className="overview-list divide-y divide-slate-300">
           {posts.map((post) => (
             <li
               key={post.id}
               className="flex items-center justify-between gap-4 py-3"
             >
-              <Link
-                href={`/admin/posts/${post.id}`}
-                className="min-w-0 flex-1 font-medium text-indigo-700 hover:underline"
-              >
-                {post.title}
-              </Link>
-              <button
-                type="button"
-                onClick={() => handleDelete(post)}
-                disabled={deletingPostId !== null}
-                className="rounded-md bg-red-500 px-3 py-1 text-sm font-bold text-white hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {deletingPostId === post.id ? "削除中..." : "削除"}
-              </button>
+              <span className="min-w-0 flex-1 font-medium">{post.title}</span>
+              <div className="flex shrink-0 items-center gap-2">
+                <Link
+                  href={`/admin/posts/${post.id}`}
+                  className="rounded-md bg-indigo-500 px-3 py-1 text-sm font-bold text-white hover:bg-indigo-600"
+                >
+                  編集
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(post)}
+                  disabled={deletingPostId !== null}
+                  className="rounded-md bg-red-500 px-3 py-1 text-sm font-bold text-white hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {deletingPostId === post.id ? "削除中..." : "削除"}
+                </button>
+              </div>
             </li>
           ))}
         </ul>

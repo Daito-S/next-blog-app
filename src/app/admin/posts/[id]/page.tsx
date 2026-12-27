@@ -1,11 +1,12 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 import { cn } from "cn";
 import type { ApiPost } from "@/app/_types/Post";
 import type { Category } from "@/app/_types/Category";
+import ContentTagButtons from "@/app/_components/ContentTagButtons";
 
 type SelectableCategory = Category & {
   isSelect: boolean;
@@ -25,6 +26,7 @@ const Page: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const contentTextareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -182,7 +184,7 @@ const Page: React.FC = () => {
             type="text"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
-            className="w-full rounded-md border-2 px-2 py-1"
+            className="w-full border-2 px-2 py-1"
             required
           />
         </div>
@@ -192,11 +194,17 @@ const Page: React.FC = () => {
             本文
           </label>
           <textarea
+            ref={contentTextareaRef}
             id="content"
             value={content}
             onChange={(event) => setContent(event.target.value)}
-            className="h-48 w-full rounded-md border-2 px-2 py-1"
+            className="h-48 w-full border-2 px-2 py-1"
             required
+          />
+          <ContentTagButtons
+            textareaRef={contentTextareaRef}
+            value={content}
+            onChange={setContent}
           />
         </div>
 
@@ -209,7 +217,7 @@ const Page: React.FC = () => {
             type="url"
             value={coverImageURL}
             onChange={(event) => setCoverImageURL(event.target.value)}
-            className="w-full rounded-md border-2 px-2 py-1"
+            className="w-full border-2 px-2 py-1"
             required
           />
         </div>
@@ -247,19 +255,19 @@ const Page: React.FC = () => {
 
         <div className="flex justify-end gap-2">
           <button
+            type="submit"
+            disabled={isSubmitting}
+            className="rounded-md bg-indigo-500 px-5 py-1 font-bold text-white hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            変更を保存
+          </button>
+          <button
             type="button"
             onClick={handleDelete}
             disabled={isSubmitting}
             className="rounded-md bg-red-500 px-5 py-1 font-bold text-white hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             削除
-          </button>
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="rounded-md bg-indigo-500 px-5 py-1 font-bold text-white hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            変更を保存
           </button>
         </div>
       </form>

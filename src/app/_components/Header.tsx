@@ -5,11 +5,13 @@ import { faFish } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import { supabase } from "@/utils/supabase";
 import { useAuth } from "@/app/_hooks/useAuth";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 const Header: React.FC = () => {
   const router = useRouter();
+  const pathname = usePathname();
   const { isLoading, session } = useAuth();
+  const isAdmin = Boolean(session && pathname.startsWith("/admin"));
   const logout = async () => {
     await supabase.auth.signOut();
     router.replace("/");
@@ -17,7 +19,7 @@ const Header: React.FC = () => {
 
   return (
     <header>
-      <div className="bg-slate-800 py-2">
+      <div className={cn(isAdmin ? "bg-neutral-950" : "bg-slate-800", "py-2")}>
         <div
           className={cn(
             "mx-4 max-w-2xl md:mx-auto",
@@ -27,8 +29,8 @@ const Header: React.FC = () => {
         >
           <div>
             <Link href="/">
-              <FontAwesomeIcon icon={faFish} className="mr-1" />
-              Header
+              <FontAwesomeIcon icon={faFish} className="mr-1"/>
+              next-blog-app
             </Link>
           </div>
           <nav aria-label="メインメニュー" className="flex flex-wrap gap-3">
